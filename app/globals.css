@@ -3,6 +3,7 @@
 /* Global type scale — 1 = default, 1.1 = 10% larger, 0.9 = 10% smaller */
 :root {
   --fs-scale: 1;
+  --frosted-fill: color-mix(in oklab, var(--card) 45%, transparent);
 }
 
 @theme {
@@ -21,18 +22,13 @@
   --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
 
   /* Typography scale — change --fs-scale on :root to resize all text */
-  --text-fs-8: calc(8px * var(--fs-scale));
-  --text-fs-12: calc(12px * var(--fs-scale));
-  --text-fs-12_5: calc(12.5px * var(--fs-scale));
-  --text-fs-13: calc(13px * var(--fs-scale));
-  --text-fs-14: calc(14px * var(--fs-scale));
-  --text-fs-14_5: calc(14.5px * var(--fs-scale));
-  --text-fs-15: calc(15px * var(--fs-scale));
-  --text-fs-15_5: calc(15.5px * var(--fs-scale));
-  --text-fs-16: calc(16px * var(--fs-scale));
-  --text-fs-17: calc(17px * var(--fs-scale));
-  --text-fs-26: calc(26px * var(--fs-scale));
-  --text-fs-30: calc(30px * var(--fs-scale));
+  --text-fs-8: calc(0.5rem * var(--fs-scale));
+  --text-fs-12: calc(0.75rem * var(--fs-scale));
+  /* Kept for components/SectionDock.tsx */
+  --text-fs-13: calc(0.8125rem * var(--fs-scale));
+  --text-fs-14_5: calc(0.90625rem * var(--fs-scale));
+  --text-fs-16: calc(1rem * var(--fs-scale));
+  --text-fs-26: calc(1.625rem * var(--fs-scale));
 }
 
 :root[data-theme="light"] {
@@ -82,8 +78,10 @@
 }
 
 /* Unlayered on purpose: every link turns accent on hover, except the filled CTA */
-a:not(.bg-accent):hover {
-  color: var(--accent);
+@media (hover: hover) {
+  a:not(.bg-accent):hover {
+    color: var(--accent);
+  }
 }
 
 html {
@@ -104,43 +102,66 @@ html {
   display: none;
 }
 
-/* Reveal + hover lift compose without inline transform fights */
+/*
+ * Content is visible by default (SSR / no JS / above the fold). Items below the fold
+ * get .is-armed (hidden) and then .is-visible (transitions back to rest).
+ * Reveal animates the `translate` property; hover/press lift animates `transform`,
+ * so they compose and the lift never waits on the stagger delay.
+ */
 .reveal-item {
-  opacity: 0;
-  transform: translateY(14px);
   transition:
     opacity 0.5s ease var(--reveal-delay, 0s),
-    transform 0.5s ease var(--reveal-delay, 0s),
-    box-shadow 0.25s ease;
+    translate 0.5s ease var(--reveal-delay, 0s),
+    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 200ms ease;
+}
+
+.reveal-item.is-armed {
+  opacity: 0;
+  translate: 0 14px;
 }
 
 .reveal-item.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
 }
 
-.reveal-item.is-visible.lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 18px var(--shadow);
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px var(--shadow);
+  }
+}
+
+.lift:active {
+  transform: scale(0.985);
+  transition-duration:
+    0.5s, 0.5s, 100ms, 200ms;
 }
 
 .reveal-section {
-  opacity: 0;
-  transform: translateY(24px);
   transition:
     opacity 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) var(--section-delay, 0s),
-    transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) var(--section-delay, 0s);
+    translate 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) var(--section-delay, 0s);
+}
+
+.reveal-section.is-armed {
+  opacity: 0;
+  translate: 0 24px;
 }
 
 .reveal-section.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
 }
 
 .reveal-dot {
-  transform: scale(0);
   transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)
     var(--dot-delay, 0.1s);
+}
+
+.reveal-item.is-armed .reveal-dot {
+  transform: scale(0);
 }
 
 .reveal-item.is-visible .reveal-dot {
@@ -152,14 +173,14 @@ html {
   --tl-gap: 1.625rem;
   --tl-dot: 10px;
   --tl-line: 2px;
-  --tl-slot-h: 38px;
+  --tl-slot-h: 2.375rem;
   display: flex;
   flex-direction: column;
   gap: var(--tl-gap);
 }
 
 .timeline--text {
-  --tl-slot-h: calc(16px * var(--fs-scale) * 1.4);
+  --tl-slot-h: calc(1rem * var(--fs-scale) * 1.4);
 }
 
 .timeline-item {
@@ -207,29 +228,49 @@ html {
 }
 
 .skill-pill {
-  opacity: 0;
-  transform: translateY(6px);
   transition:
     opacity 0.4s ease var(--pill-delay, 0s),
-    transform 0.4s ease var(--pill-delay, 0s);
+    translate 0.4s ease var(--pill-delay, 0s);
+}
+
+.skill-pill.is-armed {
+  opacity: 0;
+  translate: 0 6px;
 }
 
 .skill-pill.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
 }
 
-.contact-reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.5s ease 0.15s,
-    transform 0.5s ease 0.15s;
-}
+/* Frosted floating material (dock, scroll-to-top): translucent, no decoration. In a layer so utilities can still override it. */
+@layer components {
+  .frosted {
+    background: var(--frosted-fill);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid var(--border);
+    /* Same depth as the cards, so the dock belongs to the page */
+    box-shadow:
+      0 1px 2px var(--shadow),
+      0 4px 12px var(--shadow);
+  }
 
-.contact-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+  @media (prefers-reduced-transparency: reduce) {
+    .frosted {
+      background: var(--card);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .frosted {
+      background: var(--card);
+      border-color: var(--text3);
+      box-shadow: 0 4px 24px var(--shadow);
+    }
+  }
 }
 
 /* Bottom section dock — mobile: full width; desktop: bottom-right */
@@ -244,13 +285,6 @@ html {
 .section-dock.is-ready {
   opacity: 1;
   transform: translateY(0) scale(1);
-}
-
-.section-dock-indicator {
-  transition:
-    left 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    opacity 0.25s ease;
 }
 
 .section-dock-icon svg {
@@ -269,7 +303,8 @@ html {
   pointer-events: none;
   transition:
     opacity 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    scale 0.1s ease-out;
 }
 
 .scroll-top.is-visible {
@@ -280,8 +315,6 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .section-dock,
-  .section-dock-indicator,
-  .section-dock-label,
   .scroll-top {
     transition: none !important;
   }
@@ -289,10 +322,22 @@ html {
   .reveal-item,
   .reveal-section,
   .reveal-dot,
-  .skill-pill,
-  .contact-reveal {
+  .skill-pill {
     opacity: 1 !important;
-    transform: none !important;
+    translate: none !important;
     transition: none !important;
   }
+
+  .reveal-item.is-armed .reveal-dot {
+    transform: scale(1) !important;
+  }
+
+  .lift:active {
+    transform: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
 }

@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { LayoutGroup, motion } from 'motion/react';
+import { SPRING, scrollBehavior } from '@/lib/motion';
 import {
   BriefcaseIcon,
   CapIcon,
@@ -30,9 +32,8 @@ const ITEMS: DockItem[] = [
 export default function SectionDock() {
   const [active, setActive] = useState('education');
   const [ready, setReady] = useState(false);
-  const [indicator, setIndicator] = useState({ left: 0, width: 0, opacity: 0 });
-  const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const clicking = useRef(false);
+  const releaseLock = useRef<(() => void) | null>(null);
   const activeRef = useRef(active);
 
   useLayoutEffect(() => {
@@ -115,86 +116,111 @@ export default function SectionDock() {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  useLayoutEffect(() => {
-    const btn = btnRefs.current[active];
-    if (!btn) return;
-
-    const sync = () => {
-      setIndicator({ left: btn.offsetLeft, width: btn.offsetWidth, opacity: 1 });
-    };
-    sync();
-
-    const ro = new ResizeObserver(sync);
-    ro.observe(btn);
-    return () => ro.disconnect();
-  }, [active, ready]);
-
-  useEffect(() => {
-    const onResize = () => {
-      const btn = btnRefs.current[active];
-      if (!btn) return;
-      setIndicator({ left: btn.offsetLeft, width: btn.offsetWidth, opacity: 1 });
-    };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, [active]);
+  useEffect(() => () => releaseLock.current?.(), []);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
+
+    releaseLock.current?.();
     clicking.current = true;
     setActive(id);
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.setTimeout(() => {
+
+    let timer: number | undefined;
+    const release = () => {
       clicking.current = false;
-    }, 900);
+      window.clearTimeout(timer);
+      window.removeEventListener('scrollend', release);
+      window.removeEventListener('wheel', release);
+      window.removeEventListener('touchstart', release);
+      window.removeEventListener('keydown', release);
+      releaseLock.current = null;
+    };
+    releaseLock.current = release;
+
+    const opts = { once: true, passive: true } as const;
+    window.addEventListener('wheel', release, opts);
+    window.addEventListener('touchstart', release, opts);
+    window.addEventListener('keydown', release, { once: true });
+    const hasScrollEnd = 'onscrollend' in window;
+    if (hasScrollEnd) {
+      window.addEventListener('scrollend', release, opts);
+    } else {
+      timer = window.setTimeout(release, 1000);
+    }
+
+    el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   };
 
   return (
-    <nav
-      className={`section-dock fixed bottom-5 z-50 left-4 right-4 min-[860px]:left-1/2 min-[860px]:right-auto ${ready ? 'is-ready' : ''}`}
-      aria-label="Section navigation"
-    >
-      <div className="no-scrollbar relative flex items-center justify-between gap-0.5 p-1.5 w-full min-[860px]:w-auto min-[860px]:justify-start min-[860px]:max-w-[calc(100vw-48px)] overflow-x-auto bg-card border border-border rounded-full shadow-[0_4px_24px_var(--shadow),0_1px_3px_var(--shadow)]">
-        <span
-          className="section-dock-indicator absolute top-1.5 bottom-1.5 rounded-full bg-pill pointer-events-none"
-          style={{
-            left: indicator.left,
-            width: indicator.width,
-            opacity: indicator.opacity
-          }}
-          aria-hidden
-        />
-        {ITEMS.map((item) => {
-          const isActive = active === item.id;
-          return (
-            <button
-              key={item.id}
-              ref={(el) => {
-                btnRefs.current[item.id] = el;
-              }}
-              type="button"
-              onClick={() => scrollTo(item.id)}
-              className={`section-dock-btn relative z-1 flex items-center gap-1.5 h-9 rounded-full px-2.5 cursor-pointer border-0 bg-transparent transition-colors duration-200 ${
-                isActive ? 'text-text' : 'text-text3 hover:text-text2'
-              }`}
-              aria-label={item.label}
-              aria-current={isActive ? 'true' : undefined}
-            >
-              <span className="section-dock-icon flex items-center justify-center w-4.5 h-4.5 flex-none -translate-y-0.5">
-                {item.icon}
-              </span>
-              <span
-                className={`section-dock-label overflow-hidden whitespace-nowrap text-fs-12.5 font-medium leading-none tracking-[0.2px] transition-[max-width,opacity,margin] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
-                  isActive ? 'max-w-24 opacity-100 mr-1' : 'max-w-0 opacity-0 mr-0'
-                }`}
+    <div className="fixed inset-x-0 bottom-5 z-50 pointer-events-none">
+      <div className="w-full max-w-[1440px] mx-auto px-4 min-[860px]:px-0 min-[860px]:grid min-[860px]:grid-cols-[minmax(280px,340px)_minmax(0,1fr)]">
+        <div className="min-[860px]:col-start-2 min-[860px]:pl-9 min-[860px]:pr-12 flex justify-center">
+          <nav
+            className={`section-dock pointer-events-auto w-full min-[860px]:w-auto max-w-full ${ready ? 'is-ready' : ''}`}
+            aria-label="Section navigation"
+          >
+            <LayoutGroup>
+              <motion.div
+                layout
+                transition={SPRING}
+                style={{ borderRadius: 9999 }}
+                className="no-scrollbar relative flex items-center justify-between min-[860px]:justify-start gap-0.5 p-1.5 w-full overflow-x-auto frosted"
               >
-                {item.label}
-              </span>
-            </button>
-          );
-        })}
+                {ITEMS.map((item) => {
+                  const isActive = active === item.id;
+                  return (
+                    <motion.button
+                      key={item.id}
+                      layout
+                      transition={SPRING}
+                      style={{ borderRadius: 9999 }}
+                      type="button"
+                      onClick={() => scrollTo(item.id)}
+                      className={`section-dock-btn relative flex items-center gap-1.5 h-9 px-2.5 cursor-pointer border-0 bg-transparent transition-[color,scale] duration-100 active:scale-[0.97] ${
+                        isActive ? 'text-text' : 'text-text2 hover:text-text'
+                      }`}
+                      aria-label={item.label}
+                      aria-current={isActive ? 'true' : undefined}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="dock-pill"
+                          className="absolute inset-0 rounded-full bg-pill"
+                          style={{ borderRadius: 9999 }}
+                          transition={SPRING}
+                          aria-hidden
+                        />
+                      )}
+                      <motion.span
+                        layout="position"
+                        transition={SPRING}
+                        className="section-dock-icon relative flex items-center justify-center w-4.5 h-4.5 flex-none -translate-y-0.5"
+                      >
+                        {item.icon}
+                      </motion.span>
+                      {/* No exit animation: a fading-out label keeps its width, so fast scrolling
+                          stacks several labels, balloons the dock, then snaps it back. Unmounting
+                          at once lets the button's layout spring shrink it smoothly instead. */}
+                      {isActive && (
+                        <motion.span
+                          layout="position"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ ...SPRING, opacity: { duration: 0.15, ease: 'easeOut' } }}
+                          className="relative mr-1 whitespace-nowrap text-fs-13 font-medium leading-none tracking-[0.2px]"
+                        >
+                          {item.label}
+                        </motion.span>
+                      )}
+                    </motion.button>
+                  );
+                })}
+              </motion.div>
+            </LayoutGroup>
+          </nav>
+        </div>
       </div>
-    </nav>
+    </div>
   );
 }

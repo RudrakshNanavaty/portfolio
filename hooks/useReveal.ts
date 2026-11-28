@@ -2,6 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+/**
+ * static  - SSR / first render / already on screen at mount: fully visible, no animation.
+ * armed   - offscreen at mount: hidden, waiting to scroll into view.
+ * visible - revealed: transitions from armed to its resting state.
+ */
+export type RevealPhase = 'static' | 'armed' | 'visible';
+
 function isInRevealRange(el: HTMLElement) {
   const r = el.getBoundingClientRect();
   const vh = window.innerHeight;
@@ -10,34 +17,34 @@ function isInRevealRange(el: HTMLElement) {
 
 export function useReveal<T extends HTMLElement = HTMLDivElement>() {
   const ref = useRef<T | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [phase, setPhase] = useState<RevealPhase>('static');
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    // Paint opacity:0 first, then reveal so entrance animates (matches original rAF pattern).
-    const show = () => {
-      requestAnimationFrame(() => setVisible(true));
-    };
+    // Above the fold: never animate, never hide.
+    if (isInRevealRange(el)) return;
 
-    if (isInRevealRange(el)) {
-      show();
-      return;
-    }
+    let raf = 0;
+    // Offscreen, so hiding it now causes no flash.
+    setPhase('armed');
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          show();
+          raf = requestAnimationFrame(() => setPhase('visible'));
           observer.disconnect();
         }
       },
       { threshold: 0, rootMargin: '0px 0px -8% 0px' }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
-  return { ref, visible };
+  return { ref, phase };
 }

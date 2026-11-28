@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { scrollBehavior } from '@/lib/motion';
 
 function ArrowUpIcon() {
   return (
@@ -47,14 +48,14 @@ export default function ScrollToTop() {
   }, []);
 
   const scrollUp = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('contact')?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   };
 
   return (
     <button
       type="button"
       onClick={scrollUp}
-      className={`scroll-top fixed bottom-20 right-5 z-50 w-11 h-11 flex items-center justify-center rounded-full bg-card border border-border text-text shadow-[0_4px_24px_var(--shadow),0_1px_3px_var(--shadow)] cursor-pointer min-[860px]:hidden ${
+      className={`scroll-top fixed bottom-20 right-5 z-50 w-11 h-11 flex items-center justify-center rounded-full frosted text-text cursor-pointer active:scale-[0.97] min-[860px]:hidden ${
         visible ? 'is-visible' : ''
       }`}
       aria-label="Back to contact"
