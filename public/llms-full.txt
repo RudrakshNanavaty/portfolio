@@ -62,7 +62,6 @@ GitHub: https://github.com/RudrakshNanavaty/gpt4-tokenizer
 ### NotebookLM
 RAG chatbot for accurate, domain-specific question answering, with end-to-end document ingestion and retrieval workflows for long-form content.
 Stack: Next.js, TypeScript, LangChain, Pinecone, PostgreSQL
-Demo video: https://drive.google.com/file/d/171NtJdeRIPbnhvp1m23DMlyczIUOi7ZY/view
 GitHub: https://github.com/RudrakshNanavaty/notebook-lm
 
 ## Publications

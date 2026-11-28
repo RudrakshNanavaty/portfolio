@@ -135,7 +135,6 @@ export const projects: Project[] = [
       'RAG chatbot for accurate, domain-specific question answering, with end-to-end document ingestion and retrieval workflows for long-form content.',
     stack: ['Next.js', 'TypeScript', 'LangChain', 'Pinecone', 'PostgreSQL'],
     links: [
-      { label: 'Demo video', url: 'https://drive.google.com/file/d/171NtJdeRIPbnhvp1m23DMlyczIUOi7ZY/view' },
       { label: 'GitHub', url: 'https://github.com/RudrakshNanavaty/notebook-lm' }
     ]
   }
