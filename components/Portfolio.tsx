@@ -395,48 +395,51 @@ export default function Portfolio() {
           </div>
         </RevealSection>
 
-        <div className="grid grid-cols-1 min-[860px]:grid-cols-2 gap-10">
-          <RevealSection id="experience">
-            <SectionHeading icon={<BriefcaseIcon />}>Experience</SectionHeading>
-            <div className="h-px bg-border mb-7" />
-            <div className="timeline" style={{ '--tl-gap': '30px' } as CSSProperties}>
-              {experience.map((job, i) => (
-                <TimelineJob key={job.company} job={job} i={i} />
-              ))}
-            </div>
-          </RevealSection>
+        {/* Each side is its own column so a shorter section doesn't leave a hole; order-* keeps the mobile reading order */}
+        <div className="flex flex-col gap-10 min-[860px]:grid min-[860px]:grid-cols-2 min-[860px]:items-start">
+          <div className="contents min-[860px]:flex min-[860px]:flex-col min-[860px]:gap-10">
+            <RevealSection className="order-1 min-[860px]:order-none" id="experience">
+              <SectionHeading icon={<BriefcaseIcon />}>Experience</SectionHeading>
+              <div className="h-px bg-border mb-7" />
+              <div className="timeline" style={{ '--tl-gap': '30px' } as CSSProperties}>
+                {experience.map((job, i) => (
+                  <TimelineJob key={job.company} job={job} i={i} />
+                ))}
+              </div>
+            </RevealSection>
 
-          <RevealSection id="projects" delay={0.18}>
-            <SectionHeading icon={<ProjectsIcon />}>Projects</SectionHeading>
-            <div className="h-px bg-border mb-6" />
-            <div className="flex flex-col gap-[18px]">
-              {projects.map((proj, i) => (
-                <ProjectCard key={proj.name} proj={proj} i={i} />
-              ))}
-            </div>
-          </RevealSection>
-        </div>
+            <RevealSection className="order-3 min-[860px]:order-none" id="blogs">
+              <SectionHeading icon={<BlogIcon />}>Blogs</SectionHeading>
+              <div className="h-px bg-border mb-6" />
+              <div className="flex flex-col gap-[18px]">
+                {blogs.map((post, i) => (
+                  <BlogItem key={post.url} post={post} i={i} />
+                ))}
+              </div>
+            </RevealSection>
+          </div>
 
-        <div className="grid grid-cols-1 min-[860px]:grid-cols-2 gap-10">
-          <RevealSection id="blogs">
-            <SectionHeading icon={<BlogIcon />}>Blogs</SectionHeading>
-            <div className="h-px bg-border mb-6" />
-            <div className="flex flex-col gap-[18px]">
-              {blogs.map((post, i) => (
-                <BlogItem key={post.url} post={post} i={i} />
-              ))}
-            </div>
-          </RevealSection>
+          <div className="contents min-[860px]:flex min-[860px]:flex-col min-[860px]:gap-10">
+            <RevealSection className="order-2 min-[860px]:order-none" id="projects" delay={0.18}>
+              <SectionHeading icon={<ProjectsIcon />}>Projects</SectionHeading>
+              <div className="h-px bg-border mb-6" />
+              <div className="flex flex-col gap-[18px]">
+                {projects.map((proj, i) => (
+                  <ProjectCard key={proj.name} proj={proj} i={i} />
+                ))}
+              </div>
+            </RevealSection>
 
-          <RevealSection id="publications" delay={0.18}>
-            <SectionHeading icon={<PublicationIcon />}>Publications</SectionHeading>
-            <div className="h-px bg-border mb-5" />
-            <div className="timeline timeline--text" style={{ '--tl-gap': '20px' } as CSSProperties}>
-              {publications.map((pub, i) => (
-                <PublicationItem key={pub.title} pub={pub} i={i} />
-              ))}
-            </div>
-          </RevealSection>
+            <RevealSection className="order-4 min-[860px]:order-none" id="publications" delay={0.18}>
+              <SectionHeading icon={<PublicationIcon />}>Publications</SectionHeading>
+              <div className="h-px bg-border mb-5" />
+              <div className="timeline timeline--text" style={{ '--tl-gap': '20px' } as CSSProperties}>
+                {publications.map((pub, i) => (
+                  <PublicationItem key={pub.title} pub={pub} i={i} />
+                ))}
+              </div>
+            </RevealSection>
+          </div>
         </div>
 
         <RevealSection id="skills-mobile" className="block min-[860px]:hidden">
