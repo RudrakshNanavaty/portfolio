@@ -18,7 +18,6 @@
   --color-accent-text: var(--accent-text);
   --font-sans:
     var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
-  --font-serif: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
   --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
 
   /* Typography scale — change --fs-scale on :root to resize all text */
@@ -47,6 +46,7 @@
   --pill: #ececea;
   --accent: oklch(0.5 0.14 255);
   --accent-text: #ffffff;
+  --shadow: rgb(20 20 30 / 0.08);
 }
 
 :root[data-theme="dark"] {
@@ -60,47 +60,48 @@
   --pill: oklch(0.32 0.004 90);
   --accent: oklch(0.72 0.12 255);
   --accent-text: oklch(0.22 0.03 255);
+  --shadow: rgb(0 0 0 / 0.35);
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* In the base layer so color utilities like text-accent win */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-a:hover {
+/* Unlayered on purpose: every link turns accent on hover, except the filled CTA */
+a:not(.bg-accent):hover {
   color: var(--accent);
-}
-
-/* CTA: light text in light mode, dark in dark mode — never flip on hover */
-a.bg-accent,
-a.bg-accent:hover {
-  color: var(--accent-text);
 }
 
 html {
   scroll-padding-bottom: 6.5rem;
 }
 
-html,
-body {
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-*::-webkit-scrollbar {
+.no-scrollbar::-webkit-scrollbar {
   display: none;
-  width: 0;
-  height: 0;
 }
 
 /* Reveal + hover lift compose without inline transform fights */
@@ -120,7 +121,7 @@ body {
 
 .reveal-item.is-visible.lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 6px 18px var(--shadow);
 }
 
 .reveal-section {
@@ -218,6 +219,19 @@ body {
   transform: translateY(0);
 }
 
+.contact-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s ease 0.15s,
+    transform 0.5s ease 0.15s;
+}
+
+.contact-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Bottom section dock — mobile: full width; desktop: bottom-right */
 .section-dock {
   opacity: 0;
@@ -269,6 +283,16 @@ body {
   .section-dock-indicator,
   .section-dock-label,
   .scroll-top {
+    transition: none !important;
+  }
+
+  .reveal-item,
+  .reveal-section,
+  .reveal-dot,
+  .skill-pill,
+  .contact-reveal {
+    opacity: 1 !important;
+    transform: none !important;
     transition: none !important;
   }
 }

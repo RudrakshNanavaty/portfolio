@@ -54,7 +54,7 @@ export default function ScrollToTop() {
     <button
       type="button"
       onClick={scrollUp}
-      className={`scroll-top fixed bottom-20 right-5 z-50 w-11 h-11 flex items-center justify-center rounded-full bg-card border border-border text-text shadow-[0_4px_24px_rgba(0,0,0,0.18),0_1px_3px_rgba(0,0,0,0.08)] cursor-pointer min-[860px]:hidden ${
+      className={`scroll-top fixed bottom-20 right-5 z-50 w-11 h-11 flex items-center justify-center rounded-full bg-card border border-border text-text shadow-[0_4px_24px_var(--shadow),0_1px_3px_var(--shadow)] cursor-pointer min-[860px]:hidden ${
         visible ? 'is-visible' : ''
       }`}
       aria-label="Back to contact"

@@ -1,30 +1,29 @@
-# Rudraksh Nanavaty — Full Profile
+# Rudraksh Nanavaty - Full Profile
 > Software engineer in Raleigh, NC. 1.5+ years building concurrent cloud back ends in Python and TypeScript, plus systems programming in C. Seeking a Summer 2027 software engineering internship.
 
 - Site: https://rdx.sh
 - Location: Raleigh, NC, USA (open to relocation)
 - Email: rudrakshnanavaty@gmail.com
-- Phone: +1 (984) 382-2116
 - Resume: https://rdx.sh/assets/Rudraksh-Nanavaty-Resume.pdf
 
 ## Education
 
-### M.S. Computer Science — North Carolina State University
-- Dates: 2026 – May 2028 (expected)
+### M.S. Computer Science - North Carolina State University
+- Dates: 2026 - May 2028 (expected)
 
-### B.E. Computer Engineering — Pandit Deendayal Energy University, India
-- Dates: 2021 – 2025
+### B.E. Computer Engineering - Pandit Deendayal Energy University, India
+- Dates: 2021 - 2025
 
 ## Experience
 
-### Software Engineer — FirstPeak.ai (Sept 2025 – Feb 2026)
+### Software Engineer - FirstPeak.ai (Sept 2025 - Feb 2026)
 - Cut voice-agent regression suite runtime from 4 hours to 25 minutes by parallelizing end-to-end tests across concurrent Twilio calls.
 - Scaled Python async back end for a multi-channel conversational AI platform to 50k+ concurrent requests.
 - Built an agent-to-agent evaluation framework with judge agents, reducing manual QA.
 - Built the complete Stripe back end for pre-paid, pay-as-you-go billing.
 - Added Langfuse observability, plus async STT/TTS usage metrics at under 10% latency overhead.
 
-### Software Engineer — New Engen (Mar 2024 – May 2025)
+### Software Engineer - New Engen (Mar 2024 - May 2025)
 - Migrated an untyped JavaScript monolith to TypeScript and Python microservices.
 - Improved average API response times 2x (up to 6x) with asynchronous processing.
 - Built Python GraphQL APIs for client dashboards, sustaining 100ms average responses during traffic spikes.
@@ -91,10 +90,10 @@ GitHub: https://github.com/RudrakshNanavaty/notebook-lm
 
 ## Writing
 
-- Clean Architecture — https://medium.com/@rudrakshnanavaty/clean-architecture-7c1b3b4cb181
-- Building a Web Server using GO and Gin — https://medium.com/@rudrakshnanavaty/building-a-web-server-using-go-and-gin-39150b8304ee
-- Implementing Clean Architecture in GO — https://medium.com/@rudrakshnanavaty/implementing-clean-architecture-in-go-5f06dd8c1596
-- Amazon Shopping — The Computer Engineer Way — https://medium.com/@rudrakshnanavaty/amazon-shopping-the-computer-engineer-way-e9c0839723d1
+- Clean Architecture - https://medium.com/@rudrakshnanavaty/clean-architecture-7c1b3b4cb181
+- Building a Web Server using GO and Gin - https://medium.com/@rudrakshnanavaty/building-a-web-server-using-go-and-gin-39150b8304ee
+- Implementing Clean Architecture in GO - https://medium.com/@rudrakshnanavaty/implementing-clean-architecture-in-go-5f06dd8c1596
+- Amazon Shopping - The Computer Engineer Way - https://medium.com/@rudrakshnanavaty/amazon-shopping-the-computer-engineer-way-e9c0839723d1
 
 ## Profiles
 

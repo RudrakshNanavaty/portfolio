@@ -65,7 +65,6 @@ function buildJsonLd() {
     image: `${site.url}${site.image}`,
     jobTitle: site.jobTitle,
     email: `mailto:${site.email}`,
-    telephone: site.phone,
     address: {
       '@type': 'PostalAddress',
       addressLocality: site.location.locality,
@@ -131,7 +130,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className="font-mono">
+      <body className="font-sans">
         <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>

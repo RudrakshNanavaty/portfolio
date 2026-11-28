@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
   BriefcaseIcon,
   CapIcon,
@@ -14,10 +14,8 @@ type DockItem = {
   id: string;
   label: string;
   icon: ReactNode;
-  mobileOnly?: boolean;
 };
 
-const DESKTOP_MQ = '(min-width: 860px)';
 const SAME_ROW_PX = 48;
 
 const ITEMS: DockItem[] = [
@@ -26,57 +24,20 @@ const ITEMS: DockItem[] = [
   { id: 'projects', label: 'Projects', icon: <ProjectsIcon /> },
   { id: 'blogs', label: 'Blogs', icon: <BlogIcon /> },
   { id: 'publications', label: 'Papers', icon: <PublicationIcon /> },
-  { id: 'skills', label: 'Skills', icon: <SkillsIcon />, mobileOnly: true }
+  { id: 'skills', label: 'Skills', icon: <SkillsIcon /> }
 ];
-
-const desktopListeners = new Set<() => void>();
-let desktopMq: MediaQueryList | null = null;
-
-function getDesktopMq() {
-  if (!desktopMq) {
-    desktopMq = window.matchMedia(DESKTOP_MQ);
-    desktopMq.addEventListener('change', () => {
-      desktopListeners.forEach((l) => l());
-    });
-  }
-  return desktopMq;
-}
-
-function subscribeDesktop(onStoreChange: () => void) {
-  desktopListeners.add(onStoreChange);
-  getDesktopMq();
-  return () => {
-    desktopListeners.delete(onStoreChange);
-  };
-}
-
-function getDesktopSnapshot() {
-  return getDesktopMq().matches;
-}
-
-function getDesktopServerSnapshot() {
-  return false;
-}
-
-function resolveSectionEl(id: string): HTMLElement | null {
-  if (id === 'skills') return document.getElementById('skills-mobile');
-  return document.getElementById(id);
-}
 
 export default function SectionDock() {
   const [active, setActive] = useState('education');
   const [ready, setReady] = useState(false);
-  const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktopSnapshot, getDesktopServerSnapshot);
   const [indicator, setIndicator] = useState({ left: 0, width: 0, opacity: 0 });
   const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const clicking = useRef(false);
-  // Skills is mobile-only; keep dock highlight valid on desktop without a reset effect.
-  const effectiveActive = isDesktop && active === 'skills' ? 'education' : active;
-  const activeRef = useRef(effectiveActive);
+  const activeRef = useRef(active);
 
   useLayoutEffect(() => {
-    activeRef.current = effectiveActive;
-  }, [effectiveActive]);
+    activeRef.current = active;
+  }, [active]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setReady(true));
@@ -86,14 +47,13 @@ export default function SectionDock() {
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
     const ratios = new Map<string, number>();
-    const items = ITEMS.filter((item) => !(item.mobileOnly && isDesktop));
 
     const pickActive = () => {
       if (clicking.current) return;
 
       // At page top, keep the first section active even if a taller section below
       // intersects the focus band more (education is short; experience would win otherwise).
-      const firstId = items[0]?.id;
+      const firstId = ITEMS[0]?.id;
       if (firstId && window.scrollY < 48) {
         if (activeRef.current !== firstId) setActive(firstId);
         return;
@@ -103,9 +63,9 @@ export default function SectionDock() {
       type Candidate = { id: string; top: number; dist: number };
       const candidates: Candidate[] = [];
 
-      for (const item of items) {
+      for (const item of ITEMS) {
         if (!(ratios.get(item.id)! > 0)) continue;
-        const el = resolveSectionEl(item.id);
+        const el = document.getElementById(item.id);
         if (!el) continue;
         const top = el.getBoundingClientRect().top;
         candidates.push({ id: item.id, top, dist: Math.abs(top - focusY) });
@@ -126,7 +86,7 @@ export default function SectionDock() {
         if (currentInRow) {
           next = currentInRow.id;
         } else {
-          const order = items.map((i) => i.id);
+          const order = ITEMS.map((i) => i.id);
           sameRow.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
           next = sameRow[0].id;
         }
@@ -135,8 +95,8 @@ export default function SectionDock() {
       if (next !== current) setActive(next);
     };
 
-    for (const item of items) {
-      const el = resolveSectionEl(item.id);
+    for (const item of ITEMS) {
+      const el = document.getElementById(item.id);
       if (!el) continue;
 
       const obs = new IntersectionObserver(
@@ -153,10 +113,10 @@ export default function SectionDock() {
     }
 
     return () => observers.forEach((o) => o.disconnect());
-  }, [isDesktop]);
+  }, []);
 
   useLayoutEffect(() => {
-    const btn = btnRefs.current[effectiveActive];
+    const btn = btnRefs.current[active];
     if (!btn) return;
 
     const sync = () => {
@@ -167,24 +127,24 @@ export default function SectionDock() {
     const ro = new ResizeObserver(sync);
     ro.observe(btn);
     return () => ro.disconnect();
-  }, [effectiveActive, ready, isDesktop]);
+  }, [active, ready]);
 
   useEffect(() => {
     const onResize = () => {
-      const btn = btnRefs.current[effectiveActive];
+      const btn = btnRefs.current[active];
       if (!btn) return;
       setIndicator({ left: btn.offsetLeft, width: btn.offsetWidth, opacity: 1 });
     };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
-  }, [effectiveActive]);
+  }, [active]);
 
   const scrollTo = (id: string) => {
-    const el = resolveSectionEl(id);
+    const el = document.getElementById(id);
     if (!el) return;
     clicking.current = true;
     setActive(id);
-    el.scrollIntoView({ behavior: 'smooth', block: id === 'skills' ? 'center' : 'start' });
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     window.setTimeout(() => {
       clicking.current = false;
     }, 900);
@@ -195,7 +155,8 @@ export default function SectionDock() {
       className={`section-dock fixed bottom-5 z-50 left-4 right-4 min-[860px]:left-1/2 min-[860px]:right-auto ${ready ? 'is-ready' : ''}`}
       aria-label="Section navigation"
     >
-      <div className="relative flex items-center justify-between gap-0.5 p-1.5 w-full min-[860px]:w-auto min-[860px]:justify-start min-[860px]:max-w-[calc(100vw-48px)] overflow-x-auto bg-card border border-border rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.18),0_1px_3px_rgba(0,0,0,0.08)]">        <span
+      <div className="no-scrollbar relative flex items-center justify-between gap-0.5 p-1.5 w-full min-[860px]:w-auto min-[860px]:justify-start min-[860px]:max-w-[calc(100vw-48px)] overflow-x-auto bg-card border border-border rounded-full shadow-[0_4px_24px_var(--shadow),0_1px_3px_var(--shadow)]">
+        <span
           className="section-dock-indicator absolute top-1.5 bottom-1.5 rounded-full bg-pill pointer-events-none"
           style={{
             left: indicator.left,
@@ -205,7 +166,7 @@ export default function SectionDock() {
           aria-hidden
         />
         {ITEMS.map((item) => {
-          const isActive = effectiveActive === item.id;
+          const isActive = active === item.id;
           return (
             <button
               key={item.id}
@@ -214,13 +175,11 @@ export default function SectionDock() {
               }}
               type="button"
               onClick={() => scrollTo(item.id)}
-              className={`section-dock-btn relative z-1 items-center gap-1.5 h-9 rounded-full px-2.5 cursor-pointer border-0 bg-transparent transition-colors duration-200 ${
-                item.mobileOnly ? 'hidden max-[859px]:flex' : 'flex'
-              } ${isActive ? 'text-text' : 'text-text3 hover:text-text2'}`}
+              className={`section-dock-btn relative z-1 flex items-center gap-1.5 h-9 rounded-full px-2.5 cursor-pointer border-0 bg-transparent transition-colors duration-200 ${
+                isActive ? 'text-text' : 'text-text3 hover:text-text2'
+              }`}
               aria-label={item.label}
               aria-current={isActive ? 'true' : undefined}
-              tabIndex={item.mobileOnly && isDesktop ? -1 : undefined}
-              aria-hidden={item.mobileOnly && isDesktop ? true : undefined}
             >
               <span className="section-dock-icon flex items-center justify-center w-4.5 h-4.5 flex-none -translate-y-0.5">
                 {item.icon}

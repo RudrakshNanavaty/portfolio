@@ -23,13 +23,17 @@ export interface Project {
   description: string;
   stack: string[];
   links: ProjectLink[];
+  featured?: boolean;
+  highlight?: string;
 }
 
 export interface Blog {
   title: string;
-  description: string;
   url: string;
   image: string;
+  date: string;
+  readTime: string;
+  claps?: number;
 }
 
 export interface Publication {
@@ -49,26 +53,26 @@ export const experience: Job[] = [
   {
     role: 'Software Engineer',
     company: 'FirstPeak.ai',
-    dates: 'Sept 2025 – Feb 2026',
+    dates: 'Sept 2025 - Feb 2026',
     logo: '/assets/firstpeak.webp',
     bullets: [
-      'Cut voice-agent regression suite runtime from 4 hours to 25 minutes by parallelizing end-to-end tests across concurrent Twilio calls.',
-      'Scaled Python async back end for a multi-channel conversational AI platform to 50k+ concurrent requests.',
+      'Cut voice-agent regression suite runtime from **4 hours to 25 minutes** by parallelizing end-to-end tests across concurrent Twilio calls.',
+      'Scaled Python async back end for a multi-channel conversational AI platform to **50k+** concurrent requests.',
       'Built an agent-to-agent evaluation framework with judge agents, reducing manual QA.',
       'Built the complete Stripe back end for pre-paid, pay-as-you-go billing.',
-      'Added Langfuse observability, plus async STT/TTS usage metrics at under 10% latency overhead.'
+      'Added Langfuse observability, plus async STT/TTS usage metrics at **under 10%** latency overhead.'
     ]
   },
   {
     role: 'Software Engineer',
     company: 'New Engen',
-    dates: 'Mar 2024 – May 2025',
+    dates: 'Mar 2024 - May 2025',
     logo: '/assets/new_engen.webp',
     bullets: [
       'Migrated an untyped JavaScript monolith to TypeScript and Python microservices.',
-      'Improved average API response times 2x (up to 6x) with asynchronous processing.',
-      'Built Python GraphQL APIs for client dashboards, sustaining 100ms average responses during traffic spikes.',
-      'Built a fault-tolerant RabbitMQ email pipeline with idempotency, retries and dead-letter handling; 99% success on hundreds of daily emails.'
+      'Improved average API response times **2x (up to 6x)** with asynchronous processing.',
+      'Built Python GraphQL APIs for client dashboards, sustaining **100ms** average responses during traffic spikes.',
+      'Built a fault-tolerant RabbitMQ email pipeline with idempotency, retries and dead-letter handling; **99%** success on hundreds of daily emails.'
     ]
   }
 ];
@@ -94,14 +98,18 @@ export const projects: Project[] = [
     description:
       'eBPF profiler tracing thread wakeups at 270K events/s, plus a BPF scheduler that cut p95 latency by up to 26% over a graph-blind version.',
     stack: ['C', 'eBPF', 'libbpf', 'Linux', 'Python'],
-    links: []
+    links: [],
+    featured: true,
+    highlight: '270K events/s, -26% p95'
   },
   {
     name: 'Gluco',
     description:
-      'Agentic chatbot for querying wearable health data in plain English, with role-scoped tools and compliance checks. 2nd place, Databricks track, WolfHacks 2026.',
+      'Agentic chatbot for querying wearable health data in plain English, with role-scoped tools and compliance checks. Databricks track.',
     stack: ['Python', 'FastAPI', 'OpenAI Agents SDK', 'Next.js', 'TypeScript'],
-    links: [{ label: 'GitHub', url: 'https://github.com/RudrakshNanavaty/gluco' }]
+    links: [{ label: 'GitHub', url: 'https://github.com/RudrakshNanavaty/gluco' }],
+    featured: true,
+    highlight: '2nd place, WolfHacks 2026'
   },
   {
     name: 'HTTP Server from Scratch',
@@ -143,27 +151,31 @@ export const projects: Project[] = [
 export const blogs: Blog[] = [
   {
     title: 'Clean Architecture',
-    description: 'Because nothing stands the test of time ⏱️',
     url: 'https://medium.com/@rudrakshnanavaty/clean-architecture-7c1b3b4cb181',
-    image: 'https://miro.medium.com/v2/resize:fit:1100/format:webp/0*3ATAHRV0taZm5ieM'
+    image: 'https://miro.medium.com/v2/resize:fit:1100/format:webp/0*3ATAHRV0taZm5ieM',
+    date: 'Oct 2023',
+    readTime: '8 min read'
   },
   {
     title: 'Building a Web Server using GO and Gin',
-    description: 'Because PHP is a Dinosaur 🦖',
     url: 'https://medium.com/@rudrakshnanavaty/building-a-web-server-using-go-and-gin-39150b8304ee',
-    image: 'https://miro.medium.com/v2/resize:fit:1100/format:webp/0*Y6aBqwZE_50dduN5'
+    image: 'https://miro.medium.com/v2/resize:fit:1100/format:webp/0*Y6aBqwZE_50dduN5',
+    date: 'Oct 2023',
+    readTime: '8 min read'
   },
   {
     title: 'Implementing Clean Architecture in GO',
-    description: 'Because why not? 😉',
     url: 'https://medium.com/@rudrakshnanavaty/implementing-clean-architecture-in-go-5f06dd8c1596',
-    image: 'https://miro.medium.com/v2/resize:fit:1100/format:webp/0*Yjl8TesacqXIaW85'
+    image: 'https://miro.medium.com/v2/resize:fit:1100/format:webp/0*Yjl8TesacqXIaW85',
+    date: 'Oct 2023',
+    readTime: '4 min read'
   },
   {
-    title: 'Amazon Shopping — The Computer Engineer Way',
-    description: "Because I'm lazy 🥱",
+    title: 'Amazon Shopping - The Computer Engineer Way',
     url: 'https://medium.com/@rudrakshnanavaty/amazon-shopping-the-computer-engineer-way-e9c0839723d1',
-    image: 'https://miro.medium.com/v2/resize:fit:720/format:webp/0*elzkZ3Uow74cichb'
+    image: 'https://miro.medium.com/v2/resize:fit:720/format:webp/0*elzkZ3Uow74cichb',
+    date: 'Nov 2023',
+    readTime: '5 min read'
   }
 ];
 
