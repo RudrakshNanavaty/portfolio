@@ -238,14 +238,16 @@ function ProjectCard({ proj, i }: { proj: Project; i: number }) {
           </span>
         ))}
       </div>
-      <div className="flex flex-wrap gap-3.5 mt-0.5">
-        {proj.links.map((lnk) => (
-          <a key={lnk.label} href={lnk.url} target="_blank" rel="noopener" className="group flex items-center gap-1 text-fs-13 text-accent">
-            <UnderlineLink>{lnk.label}</UnderlineLink>
-            <ExternalIcon />
-          </a>
-        ))}
-      </div>
+      {proj.links.length > 0 ? (
+        <div className="flex flex-wrap gap-3.5 mt-0.5">
+          {proj.links.map((lnk) => (
+            <a key={lnk.label} href={lnk.url} target="_blank" rel="noopener" className="group flex items-center gap-1 text-fs-13 text-accent">
+              <UnderlineLink>{lnk.label}</UnderlineLink>
+              <ExternalIcon />
+            </a>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -342,7 +344,10 @@ export default function Portfolio() {
           </a>
           <div className="flex items-center gap-2.5 text-fs-14 text-text">
             <PinIcon />
-            <span>{site.location.display}</span>
+            <span>
+              {site.location.display}
+              <span className="block text-fs-13 text-text3">{site.relocation}</span>
+            </span>
           </div>
         </div>
 

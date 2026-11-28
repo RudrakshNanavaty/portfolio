@@ -4,12 +4,12 @@ export const site = {
   url: 'https://rdx.sh',
   name: 'Rudraksh Nanavaty',
   jobTitle: 'Software Engineer',
-  tagline: '1.5+ years of building back-end systems for AI platforms, APIs, and data pipelines',
+  tagline: '1.5+ years building concurrent cloud back ends in Python and TypeScript, plus systems programming in C. Seeking a Summer 2027 software engineering internship.',
   description:
-    'Backend and AI platform engineer in Raleigh, NC, USA. Built systems at FirstPeak.ai and New Engen. MS CS at NCSU. Python, TypeScript, GraphQL, RAG.',
+    'Software engineer in Raleigh, NC. Cloud back ends in Python and TypeScript, systems programming in C. MS CS at NCSU. Seeking a Summer 2027 internship.',
   ogTitle: 'Rudraksh Nanavaty — Software Engineer | Raleigh, NC, USA',
   ogDescription:
-    'Backend and AI platform engineer in Raleigh, NC, USA. Formerly FirstPeak.ai and New Engen. MS CS at North Carolina State University.',
+    'Back-end and systems software engineer in Raleigh, NC. Formerly FirstPeak.ai and New Engen. MS CS at NC State, seeking a Summer 2027 internship.',
   email: 'rudrakshnanavaty@gmail.com',
   phone: '+19843822116',
   phoneDisplay: '+1 (984) 382-2116',
@@ -19,6 +19,7 @@ export const site = {
     country: 'US',
     display: 'Raleigh, NC, USA'
   },
+  relocation: 'Open to relocation',
   image: '/assets/headshot.jpg',
   resume: '/assets/Rudraksh-Nanavaty-Resume.pdf',
   /** Set Google Scholar citations user ID to enable the Scholar link + sameAs entry. */

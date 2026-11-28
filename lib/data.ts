@@ -52,9 +52,11 @@ export const experience: Job[] = [
     dates: 'Sept 2025 – Feb 2026',
     logo: '/assets/firstpeak.webp',
     bullets: [
-      'Python async backend for multi-channel conversational AI. Scaled to 10k+ concurrent requests.',
-      'Voice Agent evaluation framework with LLM-as-a-judge, automating QA. 10x faster than manual testing.',
-      'Parallelized Twilio voice test suite.'
+      'Cut voice-agent regression suite runtime from 4 hours to 25 minutes by parallelizing end-to-end tests across concurrent Twilio calls.',
+      'Scaled Python async back end for a multi-channel conversational AI platform to 50k+ concurrent requests.',
+      'Built an agent-to-agent evaluation framework with judge agents, reducing manual QA.',
+      'Built the complete Stripe back end for pre-paid, pay-as-you-go billing.',
+      'Added Langfuse observability, plus async STT/TTS usage metrics at under 10% latency overhead.'
     ]
   },
   {
@@ -63,10 +65,10 @@ export const experience: Job[] = [
     dates: 'Mar 2024 – May 2025',
     logo: '/assets/new_engen.webp',
     bullets: [
-      'Migrated legacy JS monolith to modern TypeScript/Python services. +40% deploy frequency, -25% runtime bugs.',
-      'Achieved 6x faster API response times, compared to legacy code',
-      'Built Python GraphQL APIs with 100ms responses during 3x traffic peaks.',
-      'RabbitMQ bulk email pipeline with idempotency and durability; 99.99% success.'
+      'Migrated an untyped JavaScript monolith to TypeScript and Python microservices.',
+      'Improved average API response times 2x (up to 6x) with asynchronous processing.',
+      'Built Python GraphQL APIs for client dashboards, sustaining 100ms average responses during traffic spikes.',
+      'Built a fault-tolerant RabbitMQ email pipeline with idempotency, retries and dead-letter handling; 99% success on hundreds of daily emails.'
     ]
   }
 ];
@@ -75,7 +77,7 @@ export const education: Education[] = [
   {
     degree: 'M.S. Computer Science',
     school: 'North Carolina State University',
-    dates: '2026 - Present',
+    dates: '2026 - May 2028 (expected)',
     logo: '/assets/ncsu-logo.webp'
   },
   {
@@ -87,6 +89,26 @@ export const education: Education[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    name: 'Threadvine',
+    description:
+      'eBPF profiler tracing thread wakeups at 270K events/s, plus a BPF scheduler that cut p95 latency by up to 26% over a graph-blind version.',
+    stack: ['C', 'eBPF', 'libbpf', 'Linux', 'Python'],
+    links: []
+  },
+  {
+    name: 'Gluco',
+    description:
+      'Agentic chatbot for querying wearable health data in plain English, with role-scoped tools and compliance checks. 2nd place, Databricks track, WolfHacks 2026.',
+    stack: ['Python', 'FastAPI', 'OpenAI Agents SDK', 'Next.js', 'TypeScript'],
+    links: [{ label: 'GitHub', url: 'https://github.com/RudrakshNanavaty/gluco' }]
+  },
+  {
+    name: 'HTTP Server from Scratch',
+    description: 'HTTP server in C on TCP sockets, using processes and threads for concurrency and fault isolation.',
+    stack: ['C', 'TCP/IP', 'Sockets', 'Multithreading'],
+    links: [{ label: 'GitHub', url: 'https://github.com/RudrakshNanavaty/c-web-server' }]
+  },
   {
     name: 'EarningsLens',
     description:
@@ -115,16 +137,6 @@ export const projects: Project[] = [
     links: [
       { label: 'Demo video', url: 'https://drive.google.com/file/d/171NtJdeRIPbnhvp1m23DMlyczIUOi7ZY/view' },
       { label: 'GitHub', url: 'https://github.com/RudrakshNanavaty/notebook-lm' }
-    ]
-  },
-  {
-    name: 'Kanban App',
-    description:
-      'Full-stack Kanban application with authentication, task management, and end-to-end frontend–backend integration.',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
-    links: [
-      { label: 'GitHub: Front End', url: 'https://github.com/RudrakshNanavaty/Kanban_App_React' },
-      { label: 'GitHub: Back End', url: 'https://github.com/RudrakshNanavaty/Kanban_App_Node' }
     ]
   }
 ];
@@ -184,26 +196,22 @@ export const publications: Publication[] = [
 export const skillGroups: SkillGroup[] = [
   {
     category: 'Languages',
-    items: ['Python', 'TypeScript', 'JavaScript', 'Go']
+    items: ['C', 'Python', 'TypeScript', 'Go']
   },
   {
-    category: 'Back End',
-    items: ['FastAPI', 'Flask', 'ExpressJS', 'Node.js', 'REST APIs', 'GraphQL', 'Microservices', 'Gin']
+    category: 'Systems',
+    items: ['Linux', 'eBPF', 'Multithreading', 'TCP/IP']
   },
   {
-    category: 'Front End',
-    items: ['Next.js', 'React.js', 'Tailwind CSS', 'Redux Toolkit', 'Zustand', 'HTML/CSS']
+    category: 'Back End & Data',
+    items: ['FastAPI', 'Node.js', 'GraphQL', 'PostgreSQL', 'RabbitMQ']
   },
   {
-    category: 'AI & LLMs',
-    items: ['RAG', 'LangChain', 'Prompt Engineering', 'Vector Databases', 'Pinecone', 'Langfuse']
-  },
-  {
-    category: 'Data & Messaging',
-    items: ['SQL', 'NoSQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Firebase', 'RabbitMQ', 'Database Design']
+    category: 'AI',
+    items: ['AI Agents', 'RAG', 'LangChain']
   },
   {
     category: 'Cloud & DevOps',
-    items: ['AWS', 'GCP', 'Docker', 'NGINX', 'CI/CD Pipelines', 'Linux', 'Observability', 'Monitoring', 'Logging']
+    items: ['GCP', 'AWS', 'Docker', 'GitHub Actions']
   }
 ];

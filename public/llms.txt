@@ -1,13 +1,13 @@
 # Rudraksh Nanavaty
-> Software engineer in Raleigh, NC. 1.5+ years of building back-end systems for AI platforms, APIs, and data pipelines.
+> Software engineer in Raleigh, NC. 1.5+ years building concurrent cloud back ends in Python and TypeScript, plus systems programming in C. Seeking a Summer 2027 software engineering internship.
 
 - Site: https://rdx.sh
-- Location: Raleigh, NC, USA
+- Location: Raleigh, NC, USA (open to relocation)
 - Email: rudrakshnanavaty@gmail.com
 - Full profile: https://rdx.sh/llms-full.txt
 
 ## Education
-- M.S. Computer Science, North Carolina State University (2026–Present)
+- M.S. Computer Science, North Carolina State University (2026 – May 2028, expected)
 - B.E. Computer Engineering, Pandit Deendayal Energy University, India (2021–2025)
 
 ## Experience
@@ -15,10 +15,12 @@
 - Software Engineer, New Engen (Mar 2024 – May 2025) — TypeScript/Python microservices, GraphQL APIs, RabbitMQ email pipelines
 
 ## Projects
+- Threadvine — eBPF profiler and BPF thread scheduler for Linux (C, libbpf, Python)
+- Gluco — agentic chatbot for wearable health data; 2nd place, Databricks track, WolfHacks 2026
+- HTTP Server from Scratch — concurrent HTTP server in C on TCP sockets
 - EarningsLens — RL environment predicting post-earnings stock movement from call transcripts; open-source dataset
 - ChatGPT Tokenizer — Byte Pair Encoding implementation used by GPT-4 (Next.js/TypeScript)
 - NotebookLM — RAG chatbot with document ingestion and retrieval (LangChain, Pinecone, PostgreSQL)
-- Kanban App — full-stack Kanban with auth and task management (React, Node.js, Express, MongoDB)
 
 ## Publications
 - The Potential of Big Data and Machine Learning for Ground Water Quality Assessment and Prediction (2025) — https://doi.org/10.1007/s11831-024-10156-w
@@ -26,12 +28,11 @@
 - A Comparative and Systematic Study of Machine Learning (ML) Approaches for Particulate Matter (PM) Prediction (2023) — https://doi.org/10.1007/s11831-023-09994-x
 
 ## Skills
-- Languages: Python, TypeScript, JavaScript, Go
-- Back End: FastAPI, Flask, ExpressJS, Node.js, REST APIs, GraphQL, Microservices, Gin
-- Front End: Next.js, React.js, Tailwind CSS, Redux Toolkit, Zustand
-- AI & LLMs: RAG, LangChain, Prompt Engineering, Vector Databases, Pinecone, Langfuse
-- Data & Messaging: SQL, NoSQL, PostgreSQL, MongoDB, Redis, Firebase, RabbitMQ
-- Cloud & DevOps: AWS, GCP, Docker, NGINX, CI/CD, Observability
+- Languages: C, Python, TypeScript, Go
+- Systems: Linux, eBPF, Multithreading, TCP/IP
+- Back End & Data: FastAPI, Node.js, GraphQL, PostgreSQL, RabbitMQ
+- AI: AI Agents, RAG, LangChain
+- Cloud & DevOps: GCP, AWS, Docker, GitHub Actions
 
 ## Writing
 - Medium: https://medium.com/@rudrakshnanavaty

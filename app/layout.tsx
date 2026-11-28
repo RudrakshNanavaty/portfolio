@@ -79,10 +79,6 @@ function buildJsonLd() {
     hasOccupation: experience.map((job) => ({
       '@type': 'Occupation',
       name: job.role,
-      occupationLocation: {
-        '@type': 'City',
-        name: site.location.display
-      },
       hiringOrganization: {
         '@type': 'Organization',
         name: job.company

@@ -1,8 +1,8 @@
 # Rudraksh Nanavaty — Full Profile
-> Software engineer in Raleigh, NC. 1.5+ years of building back-end systems for AI platforms, APIs, and data pipelines.
+> Software engineer in Raleigh, NC. 1.5+ years building concurrent cloud back ends in Python and TypeScript, plus systems programming in C. Seeking a Summer 2027 software engineering internship.
 
 - Site: https://rdx.sh
-- Location: Raleigh, NC, USA
+- Location: Raleigh, NC, USA (open to relocation)
 - Email: rudrakshnanavaty@gmail.com
 - Phone: +1 (984) 382-2116
 - Resume: https://rdx.sh/assets/Rudraksh-Nanavaty-Resume.pdf
@@ -10,7 +10,7 @@
 ## Education
 
 ### M.S. Computer Science — North Carolina State University
-- Dates: 2026 – Present
+- Dates: 2026 – May 2028 (expected)
 
 ### B.E. Computer Engineering — Pandit Deendayal Energy University, India
 - Dates: 2021 – 2025
@@ -18,29 +18,52 @@
 ## Experience
 
 ### Software Engineer — FirstPeak.ai (Sept 2025 – Feb 2026)
-- Python async backend for multi-channel conversational AI. Scaled to 10k+ concurrent requests.
-- Voice Agent evaluation framework with LLM-as-a-judge, automating QA. 10x faster than manual testing.
-- Parallelized Twilio voice test suite.
+- Cut voice-agent regression suite runtime from 4 hours to 25 minutes by parallelizing end-to-end tests across concurrent Twilio calls.
+- Scaled Python async back end for a multi-channel conversational AI platform to 50k+ concurrent requests.
+- Built an agent-to-agent evaluation framework with judge agents, reducing manual QA.
+- Built the complete Stripe back end for pre-paid, pay-as-you-go billing.
+- Added Langfuse observability, plus async STT/TTS usage metrics at under 10% latency overhead.
 
 ### Software Engineer — New Engen (Mar 2024 – May 2025)
-- Migrated legacy JS monolith to modern TypeScript/Python services. +40% deploy frequency, -25% runtime bugs.
-- Achieved 6x faster API response times, compared to legacy code.
-- Built Python GraphQL APIs with 100ms responses during 3x traffic peaks.
-- RabbitMQ bulk email pipeline with idempotency and durability; 99.99% success.
+- Migrated an untyped JavaScript monolith to TypeScript and Python microservices.
+- Improved average API response times 2x (up to 6x) with asynchronous processing.
+- Built Python GraphQL APIs for client dashboards, sustaining 100ms average responses during traffic spikes.
+- Built a fault-tolerant RabbitMQ email pipeline with idempotency, retries and dead-letter handling; 99% success on hundreds of daily emails.
 
 ## Projects
+
+### Threadvine
+eBPF profiler tracing thread wakeups at 270K events/s, plus a BPF scheduler that cut p95 latency by up to 26% over a graph-blind version.
+Stack: C, eBPF, libbpf, Linux, Python
+
+### Gluco
+Agentic chatbot for querying wearable health data in plain English, with role-scoped tools and compliance checks. 2nd place, Databricks track, WolfHacks 2026.
+Stack: Python, FastAPI, OpenAI Agents SDK, Next.js, TypeScript
+GitHub: https://github.com/RudrakshNanavaty/gluco
+
+### HTTP Server from Scratch
+HTTP server in C on TCP sockets, using processes and threads for concurrency and fault isolation.
+Stack: C, TCP/IP, Sockets, Multithreading
+GitHub: https://github.com/RudrakshNanavaty/c-web-server
 
 ### EarningsLens
 RL environment predicting post-earnings stock movement from earnings call transcripts and press releases; published an open-source dataset for reproducible benchmarking.
 Stack: Python, Gradio, Hugging Face, RL
+Live demo: https://huggingface.co/spaces/GalacticTriumvirate/Earning_lens
+Dataset: https://huggingface.co/datasets/RudrakshNanavaty/earnings-call-data
+GitHub: https://github.com/RudrakshNanavaty/earnings-lens
 
 ### ChatGPT Tokenizer
-Manual implementation of the Byte Pair Encoding algorithm used by OpenAI in GPT-4.
+Manual implementation of the Byte Pair Encoding (BPE) algorithm used by OpenAI in GPT-4.
 Stack: Next.js, React, TypeScript
+Live demo: https://gpt-tokenizer-sable.vercel.app/
+GitHub: https://github.com/RudrakshNanavaty/gpt4-tokenizer
 
 ### NotebookLM
-RAG chatbot for domain-specific Q&A, with end-to-end document ingestion and retrieval for long-form content.
-Stack: Next.js, LangChain, Pinecone, PostgreSQL
+RAG chatbot for accurate, domain-specific question answering, with end-to-end document ingestion and retrieval workflows for long-form content.
+Stack: Next.js, TypeScript, LangChain, Pinecone, PostgreSQL
+Demo video: https://drive.google.com/file/d/171NtJdeRIPbnhvp1m23DMlyczIUOi7ZY/view
+GitHub: https://github.com/RudrakshNanavaty/notebook-lm
 
 ## Publications
 
@@ -61,11 +84,11 @@ Stack: Next.js, LangChain, Pinecone, PostgreSQL
 
 ## Skills
 
-- Languages: Python, TypeScript, JavaScript, Go
-- Back End: REST APIs, GraphQL, Microservices
-- AI & LLMs: RAG, Vector Databases, Prompt Engineering
-- Data & Messaging: SQL & NoSQL Databases, Message Queues
-- Cloud & DevOps: Cloud Platforms, Containerization, CI/CD
+- Languages: C, Python, TypeScript, Go
+- Systems: Linux, eBPF, Multithreading, TCP/IP
+- Back End & Data: FastAPI, Node.js, GraphQL, PostgreSQL, RabbitMQ
+- AI: AI Agents, RAG, LangChain
+- Cloud & DevOps: GCP, AWS, Docker, GitHub Actions
 
 ## Writing
 
